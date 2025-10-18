@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Turnos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Gestión de Turnos de Sampaio</h1>
+            <p class="app-description">Organiza y gestiona los turnos de trabajo de tu equipo Sampaio</p>
+        </header>
+        
+        <div class="main-content">
+            <section class="form-section">
+                <h2 class="section-title">Crear Nuevo Turno</h2>
+                <form id="shiftForm">
+                    <div class="form-group">
+                        <label for="employeeName">Nombre del Empleado</label>
+                        <input type="text" id="employeeName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shiftDate">Fecha del Turno</label>
+                        <input type="date" id="shiftDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shiftType">Tipo de Turno</label>
+                        <select id="shiftType" required>
+                            <option value="">Seleccione un tipo</option>
+                            <option value="morning">Mañana (8:00 - 16:00)</option>
+                            <option value="afternoon">Tarde (16:00 - 00:00)</option>
+                            <option value="night">Noche (00:00 - 8:00)</option>
+                            <option value="weekend">Fin de semana</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department">Departamento</label>
+                        <input type="text" id="department" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Notas (opcional)</label>
+                        <textarea id="notes" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Guardar Turno</button>
+                </form>
+            </section>
+            
+            <section class="shifts-section">
+                <h2 class="section-title">Turnos Programados</h2>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="filterDate">Filtrar por fecha</label>
+                        <input type="date" id="filterDate">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterDepartment">Filtrar por departamento</label>
+                        <input type="text" id="filterDepartment" placeholder="Todos los departamentos">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterType">Filtrar por tipo</label>
+                        <select id="filterType">
+                            <option value="">Todos los tipos</option>
+                            <option value="morning">Mañana</option>
+                            <option value="afternoon">Tarde</option>
+                            <option value="night">Noche</option>
+                            <option value="weekend">Fin de semana</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="shifts-list" id="shiftsList">
+                    <!-- Los turnos se cargarán aquí dinámicamente -->
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
